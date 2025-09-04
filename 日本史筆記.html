@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史_PEEL 鞏固階段筆記 - 表格版附隱藏/顯示 (優化)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e6eb;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        h1 {
+            font-size: 2em;
+            text-align: center;
+            border-bottom: none;
+            color: #0056b3;
+        }
+        h2 {
+            font-size: 1.6em;
+            color: #0056b3;
+        }
+        h3 {
+            font-size: 1.2em;
+            color: #4a698c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #e0e6eb;
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #eaf4ff;
+            color: #0056b3;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f8ff;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+
+        /* Styles for the hide/show functionality within cells */
+        .toggle-container {
+            position: relative;
+            cursor: pointer;
+            min-height: 20px; /* Ensure some height even when content is hidden */
+        }
+        .toggle-summary {
+            color: #0056b3;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 20px; /* Space for icon */
+        }
+        .toggle-icon {
+            font-size: 1.2em;
+            line-height: 1;
+            transition: transform 0.3s ease;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .toggle-container.active .toggle-icon {
+            transform: translateY(-50%) rotate(90deg);
+        }
+        .toggle-full-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0;
+            margin-top: 5px; /* Space between summary and content */
+            will-change: max-height; /* Hint to browser for optimization */
+        }
+        .toggle-full-content.show {
+            max-height: 500px; /* Sufficiently large to show all content */
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+        .disclaimer {
+            font-size: 0.9em;
+            color: #777;
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+
+        /* Responsive table for smaller screens */
+        @media screen and (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                border: 1px solid #ccc;
+                margin-bottom: 15px;
+                border-radius: 6px;
+                overflow: hidden;
+            }
+
+            td {
+                border: none;
+                border-bottom: 1px solid #eee;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+
+            td:last-child {
+                border-bottom: 0;
+            }
+
+            td:before {
+                position: absolute;
+                top: 0;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                color: #0056b3;
+            }
+
+            /* Label the data */
+            td:nth-of-type(1):before { content: "論點"; }
+            td:nth-of-type(2):before { content: "證據"; }
+            td:nth-of-type(3):before { content: "解釋"; }
+            td:nth-of-type(4):before { content: "連結/評價"; }
+
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.6em;
+            }
+            h2 {
+                font-size: 1.3em;
+            }
+
+            /* Adjust toggle summary for smaller screens */
+            .toggle-summary {
+                padding-right: 30px; /* More space for icon */
+            }
+            .toggle-icon {
+                font-size: 1.5em;
+                right: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>中六歷史科_鞏固階段筆記</h1>
+        <h2>主題甲 1. 日本的蛻變與現代化(1900-2000)</h2>
+        <h3>課題 1 二十世紀初日本(1900-30)</h3>
+        <p><strong>Point（論點）—Evidence（證據）—Explanation（解釋）—Link（連結/評價）</strong></p>
+
+        <h2>1. 大正民主 (1900-26 年間日本的政治現代化)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>論點 (Point)</th>
+                    <th>證據 (Evidence)</th>
+                    <th>解釋 (Explanation)</th>
+                    <th>連結/評價 (Link)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. 君主立憲表面化，實質保留專制傳統</td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                <ul>
+                                    <li>《明治憲法》規定天皇「神聖不可侵犯」，總攬大權。</li>
+                                    <li>國會貴族院由天皇委任，權力大於眾議院。天皇有權解散國會。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                民主僅流於形式
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                為日後軍國主義留下伏線
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2. 軍部權力過大，形成軍人干政</td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                <ul>
+                                    <li>多位首相為軍人出身。</li>
+                                    <li>1900–1913 規定內閣成立需有軍大臣在席，軍部可藉拒派人癱瘓內閣。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                軍人對政治影響力極大，軍政權力失衡
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                為日後軍國主義留下伏線
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3. 民主有推進但有限:</td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                <ul>
+                                    <li>1910-20 年代爆發兩次護憲運動 :</li>
+                                    <li>(一) 1913 護憲運動迫使桂太郎內閣下台；影響: 1918 原敬成為首位平民首相，內閣多由政黨人士出任。</li>
+                                    <li>(二) 1924-32 年間，樞密院習慣推薦眾議院最大黨主席出任內閣首相，使首相「變相」由民選產生。</li>
+                                    <li>1925 通過《普通選舉法》實施男性普選(選民人口 1%>20%)</li>
+                                    <li>但 1925 同時通過《治安維持法》設特高警察監控思想</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                曾短暫地實現過政黨民主政治，但未成制度
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                20 年代被譽為戰前日本民主高峰，史稱「大正民主」，惟根本改變專制本質
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>4. 政黨政治下協商式外交</td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                <ul>
+                                    <li>出席華盛頓會議（1921–22）：接受 5:5:3 海軍主力艦比例、歸還山東權益</li>
+                                    <li>政黨內閣裁減軍費</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                20 年代政黨內閣嘗試改革削弱軍事擴張，對外轉趨溫和，史稱「幣原外交」
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="toggle-container">
+                            <div class="toggle-summary">點擊顯示內容 <span class="toggle-icon">+</span></div>
+                            <div class="toggle-full-content">
+                                政黨政府的外交改革被批為軟弱挫折，成軍國主義者推翻政黨民主藉口
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="disclaimer">
+            <p>此為將原 PDF 內容轉換為表格形式，並在每個相關方格內添加「隱藏/顯示」功能的網頁版本，並非直接修改 PDF 文件。</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 將事件監聽器綁定到表格的 tbody 元素上，而不是每個單獨的 .toggle-summary
+            const tableBody = document.querySelector('table tbody');
+
+            if (tableBody) { // 確保 tbody 存在
+                tableBody.addEventListener('click', function(event) {
+                    // 使用 event.target.closest() 查找實際被點擊的元素是否是 .toggle-summary 或其子元素
+                    const summary = event.target.closest('.toggle-summary');
+
+                    if (summary) {
+                        // 如果點擊的是 .toggle-summary 或其內部元素，則執行邏輯
+                        const toggleContainer = summary.closest('.toggle-container');
+                        const fullContent = toggleContainer.querySelector('.toggle-full-content');
+                        const toggleIcon = summary.querySelector('.toggle-icon');
+
+                        fullContent.classList.toggle('show');
+                        toggleContainer.classList.toggle('active');
+
+                        if (fullContent.classList.contains('show')) {
+                            toggleIcon.textContent = '-'; // 顯示時顯示 '-'
+                        } else {
+                            toggleIcon.textContent = '+'; // 隱藏時顯示 '+'
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
